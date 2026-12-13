@@ -2,11 +2,14 @@ import type { Image } from "../types/image";
 
 interface ImageItemProps {
   image: Image;
+  isFeatured?: boolean;
 }
 
-export default function ImageItem({ image }: ImageItemProps) {
+export function ImageItem({ image, isFeatured = false }: ImageItemProps) {
+  const className = isFeatured ? "image-item image-item--featured" : "image-item";
+
   return (
-    <li>
+    <li className={className}>
       <img src={image.src} alt={image.alt} />
     </li>
   );
