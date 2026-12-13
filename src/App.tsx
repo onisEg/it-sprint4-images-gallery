@@ -3,7 +3,7 @@ import Gallery from "./components/Gallery";
 function App() {
   return (
     <>
-      <h1>Image Gallery</h1>
+      <h1 className="mb-4 text-3xl font-bold">Image Gallery</h1>
       <Gallery />
     </>
   );
