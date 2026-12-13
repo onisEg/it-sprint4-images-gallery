@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Image } from "../types/image";
-import ImageItem from "./ImageItem";
+import { ImageItem } from "./ImageItem";
 
 const IMAGES: Image[] = [
   { id: "237", src: "https://picsum.photos/id/237/600/400", alt: "Black puppy sitting on a wooden floor" },
