@@ -1,0 +1,77 @@
+<span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
+				<h1 id="image-gallery">Image Gallery</h1>
+<p>Galería de imágenes interactiva hecha con React y TypeScript. Permite ordenar, seleccionar y eliminar imágenes.</p>
+<p>Proyecto del Sprint 4 de IT Academy.</p>
+<h2 id="funcionalidades">Funcionalidades</h2>
+<ul>
+<li>Galería responsive: 2 columnas en móvil, 4 en tablet y 5 en escritorio</li>
+<li>La primera imagen es la destacada y se ve más grande en escritorio</li>
+<li>Reordenar imágenes con drag &amp; drop (ratón, pantalla táctil y teclado)</li>
+<li>Eliminar una imagen, con confirmación</li>
+<li>Seleccionar varias imágenes y eliminarlas a la vez</li>
+</ul>
+<h2 id="tecnologías">Tecnologías</h2>
+<ul>
+<li>React y TypeScript</li>
+<li>Vite</li>
+<li>Tailwind CSS y shadcn/ui</li>
+<li>dnd-kit</li>
+<li>Vitest y React Testing Library</li>
+</ul>
+<h2 id="instalación">Instalación</h2>
+<p>Necesitas Node.js 22.12 o superior.</p>
+<pre><code class="language-bash">git <span class="hljs-built_in">clone</span> https://github.com/onisEg/it-sprint4-images-gallery
+<span class="hljs-built_in">cd</span> it-sprint4-images-gallery
+npm install
+npm run dev
+</code></pre>
+<p>Abre la dirección que aparece en la terminal (normalmente <a href="http://localhost:5173">http://localhost:5173</a>).</p>
+<h2 id="comandos">Comandos</h2>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm run dev</code></td>
+<td>Inicia el servidor de desarrollo</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td>Crea la versión de producción</td>
+</tr>
+<tr>
+<td><code>npm run lint</code></td>
+<td>Revisa el código con ESLint</td>
+</tr>
+<tr>
+<td><code>npm test</code></td>
+<td>Ejecuta los tests</td>
+</tr>
+<tr>
+<td><code>npm run test:coverage</code></td>
+<td>Ejecuta los tests y muestra la cobertura</td>
+</tr>
+</tbody>
+</table>
+<h2 id="estructura">Estructura</h2>
+<pre><code class="language-text">src/
+├── components/   Gallery, ImageItem, SelectionBar y componentes de shadcn/ui
+├── hooks/        useDragSensors: configuración del drag &amp; drop
+├── test/         Tests
+├── types/        Tipo Image
+└── utils/        reorderImages: calcula el nuevo orden
+</code></pre>
+<h2 id="uso-con-teclado">Uso con teclado</h2>
+<ol>
+<li>Pulsa <code>Tab</code> hasta llegar a una imagen.</li>
+<li>Pulsa <code>Espacio</code> para cogerla.</li>
+<li>Muévela con las flechas.</li>
+<li>Pulsa <code>Espacio</code> para soltarla o <code>Esc</code> para cancelar.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<p>Los tests cubren los componentes, la integración de la galería y el cálculo del nuevo orden. La cobertura supera el 80 %.</p>
+<p>El movimiento de arrastre se ha probado manualmente en el navegador.</p>

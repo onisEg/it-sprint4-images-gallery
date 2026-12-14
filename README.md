@@ -1,75 +1,68 @@
-# React + TypeScript + Vite
+# Image Gallery
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Galería de imágenes interactiva hecha con React y TypeScript. Permite ordenar, seleccionar y eliminar imágenes.
 
-Currently, two official plugins are available:
+Proyecto del Sprint 4 de IT Academy.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funcionalidades
 
-## React Compiler
+- Galería responsive: 2 columnas en móvil, 4 en tablet y 5 en escritorio
+- La primera imagen es la destacada y se ve más grande en escritorio
+- Reordenar imágenes con drag & drop (ratón, pantalla táctil y teclado)
+- Eliminar una imagen, con confirmación
+- Seleccionar varias imágenes y eliminarlas a la vez
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologías
 
-## Expanding the ESLint configuration
+- React y TypeScript
+- Vite
+- Tailwind CSS y shadcn/ui
+- dnd-kit
+- Vitest y React Testing Library
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Instalación
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Necesitas Node.js 22.12 o superior.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/onisEg/it-sprint4-images-gallery
+cd it-sprint4-images-gallery
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Abre la dirección que aparece en la terminal (normalmente http://localhost:5173).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Comandos
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Comando | Descripción |
+| --- | --- |
+| `npm run dev` | Inicia el servidor de desarrollo |
+| `npm run build` | Crea la versión de producción |
+| `npm run lint` | Revisa el código con ESLint |
+| `npm test` | Ejecuta los tests |
+| `npm run test:coverage` | Ejecuta los tests y muestra la cobertura |
 
+## Estructura
+
+```text
+src/
+├── components/   Gallery, ImageItem, SelectionBar y componentes de shadcn/ui
+├── hooks/        useDragSensors: configuración del drag & drop
+├── test/         Tests
+├── types/        Tipo Image
+└── utils/        reorderImages: calcula el nuevo orden
 ```
+
+## Uso con teclado
+
+1. Pulsa `Tab` hasta llegar a una imagen.
+2. Pulsa `Espacio` para cogerla.
+3. Muévela con las flechas.
+4. Pulsa `Espacio` para soltarla o `Esc` para cancelar.
+
+## Tests
+
+Los tests cubren los componentes, la integración de la galería y el cálculo del nuevo orden. La cobertura supera el 80 %.
+
+El movimiento de arrastre se ha probado manualmente en el navegador.
