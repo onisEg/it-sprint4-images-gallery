@@ -5,7 +5,7 @@ import type { DragEndEvent } from "@dnd-kit/core/dist/types/events";
 import { useDragSensors } from "../hooks/useDragSensors";
 import { closestCenter, DndContext } from "@dnd-kit/core";
 import { SortableContext } from "@dnd-kit/sortable";
-import { arrayMove } from "@dnd-kit/sortable";
+import { reorderImages } from "../utils/reorderImages";
 import { SelectionBar } from "./SelectionBar";
 
 const IMAGES: Image[] = [
@@ -48,14 +48,11 @@ export function Gallery() {
     setSelectedImages(new Set());
   };
 
-  const handleDragEnd = ({ active, over }: DragEndEvent) => {
-    if (!over) return;
+const handleDragEnd = ({ active, over }: DragEndEvent) => {
+  if (!over) return;
 
-    const oldIndex = images.findIndex((image) => image.id === active.id);
-    const newIndex = images.findIndex((image) => image.id === over.id);
-    setImages(arrayMove(images, oldIndex, newIndex));
-  };
-
+  setImages(reorderImages(images, String(active.id), String(over.id)));
+};
   return (
     <>
       {selectedImages.size > 0 && <SelectionBar count={selectedImages.size} onDelete={handleDeleteSelected} />}

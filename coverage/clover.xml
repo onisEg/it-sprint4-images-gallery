@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1797251034309" clover="3.2.0">
+  <project timestamp="1797251034309" name="All files">
+    <metrics statements="37" coveredstatements="35" conditionals="21" coveredconditionals="17" methods="19" coveredmethods="18" elements="77" coveredelements="70" complexity="0" loc="37" ncloc="37" packages="6" files="8" classes="8"/>
+    <package name="src">
+      <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+      <file name="App.tsx" path="D:\OneDrive\projects\It activa academy\Frontend 2025-2026\projects\it-sprint4-images-gallery\src\App.tsx">
+        <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="4" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.components">
+      <metrics statements="30" coveredstatements="28" conditionals="19" coveredconditionals="15" methods="13" coveredmethods="12"/>
+      <file name="Gallery.tsx" path="D:\OneDrive\projects\It activa academy\Frontend 2025-2026\projects\it-sprint4-images-gallery\src\components\Gallery.tsx">
+        <metrics statements="24" coveredstatements="22" conditionals="12" coveredconditionals="9" methods="8" coveredmethods="7"/>
+        <line num="11" count="2" type="stmt"/>
+        <line num="23" count="16" type="stmt"/>
+        <line num="24" count="16" type="stmt"/>
+        <line num="25" count="16" type="stmt"/>
+        <line num="27" count="16" type="stmt"/>
+        <line num="28" count="7" type="stmt"/>
+        <line num="29" count="7" type="cond" truecount="2" falsecount="0"/>
+        <line num="30" count="2" type="stmt"/>
+        <line num="32" count="5" type="stmt"/>
+        <line num="34" count="7" type="stmt"/>
+        <line num="37" count="16" type="stmt"/>
+        <line num="38" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="39" count="16" type="stmt"/>
+        <line num="40" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="41" count="1" type="stmt"/>
+        <line num="45" count="16" type="stmt"/>
+        <line num="46" count="1" type="cond" truecount="1" falsecount="1"/>
+        <line num="47" count="8" type="stmt"/>
+        <line num="48" count="1" type="stmt"/>
+        <line num="51" count="16" type="stmt"/>
+        <line num="52" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="54" count="0" type="stmt"/>
+        <line num="56" count="16" type="stmt"/>
+        <line num="63" count="124" type="stmt"/>
+      </file>
+      <file name="ImageItem.tsx" path="D:\OneDrive\projects\It activa academy\Frontend 2025-2026\projects\it-sprint4-images-gallery\src\components\ImageItem.tsx">
+        <metrics statements="5" coveredstatements="5" conditionals="7" coveredconditionals="6" methods="4" coveredmethods="4"/>
+        <line num="9" count="149" type="stmt"/>
+        <line num="13" count="149" type="stmt"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="30" count="6" type="stmt"/>
+        <line num="38" count="4" type="stmt"/>
+      </file>
+      <file name="SelectionBar.tsx" path="D:\OneDrive\projects\It activa academy\Frontend 2025-2026\projects\it-sprint4-images-gallery\src\components\SelectionBar.tsx">
+        <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="8" count="6" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.components.ui">
+      <metrics statements="2" coveredstatements="2" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
+      <file name="button.tsx" path="D:\OneDrive\projects\It activa academy\Frontend 2025-2026\projects\it-sprint4-images-gallery\src\components\ui\button.tsx">
+        <metrics statements="2" coveredstatements="2" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
+        <line num="5" count="3" type="stmt"/>
+        <line num="48" count="155" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.hooks">
+      <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+      <file name="useDragSensors.ts" path="D:\OneDrive\projects\It activa academy\Frontend 2025-2026\projects\it-sprint4-images-gallery\src\hooks\useDragSensors.ts">
+        <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="5" count="16" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.lib">
+      <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      <file name="utils.ts" path="D:\OneDrive\projects\It activa academy\Frontend 2025-2026\projects\it-sprint4-images-gallery\src\lib\utils.ts">
+        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      </file>
+    </package>
+    <package name="src.utils">
+      <metrics statements="3" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="3"/>
+      <file name="reorderImages.ts" path="D:\OneDrive\projects\It activa academy\Frontend 2025-2026\projects\it-sprint4-images-gallery\src\utils\reorderImages.ts">
+        <metrics statements="3" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="3"/>
+        <line num="5" count="6" type="stmt"/>
+        <line num="6" count="2" type="stmt"/>
+        <line num="8" count="2" type="stmt"/>
+      </file>
+    </package>
+  </project>
+</coverage>
