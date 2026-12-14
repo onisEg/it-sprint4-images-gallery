@@ -3,15 +3,9 @@ import { CSS } from "@dnd-kit/utilities";
 import { Trash2 } from "lucide-react";
 import { Button } from "./ui/button";
 import { cn } from "../lib/utils";
-import type { Image } from "../types/image";
+import type { ImageItemProps } from "../types/interfaces";
 
-interface ImageItemProps {
-  image: Image;
-  isFeatured?: boolean;
-  onDelete: (id: string) => void;
-}
-
-export function ImageItem({ image, isFeatured = false, onDelete }: ImageItemProps) {
+export function ImageItem({ image, isFeatured = false, onDelete, isSelected, onToggleSelection }: ImageItemProps) {
   const { setNodeRef, attributes, listeners, transform, transition, isDragging } = useSortable({
     id: image.id,
   });
@@ -24,11 +18,19 @@ export function ImageItem({ image, isFeatured = false, onDelete }: ImageItemProp
         "relative origin-top-left",
         isFeatured && "lg:col-span-2 lg:row-span-2",
         isDragging && "z-10 opacity-70",
+        isSelected && "ring-2 ring-blue-500",
       )}
     >
-      <div {...attributes} {...listeners} className="size-full cursor-grab">
+      <div {...attributes} {...listeners} onClick={() => onToggleSelection(image.id)} className="size-full cursor-grab">
         <img src={image.src} alt={image.alt} className="size-full rounded-lg object-cover" />
       </div>
+      <input
+        type="checkbox"
+        checked={isSelected}
+        onChange={() => onToggleSelection(image.id)}
+        aria-label={`Select ${image.alt}`}
+        className="absolute top-2 left-2 size-6 accent-blue-600"
+      />
       <Button
         size="icon"
         aria-label={`Delete ${image.alt}`}

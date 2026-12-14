@@ -6,6 +6,7 @@ import { useDragSensors } from "../hooks/useDragSensors";
 import { closestCenter, DndContext } from "@dnd-kit/core";
 import { SortableContext } from "@dnd-kit/sortable";
 import { arrayMove } from "@dnd-kit/sortable";
+import { SelectionBar } from "./SelectionBar";
 
 const IMAGES: Image[] = [
   { id: "237", src: "https://picsum.photos/id/237/600/400", alt: "Black puppy sitting on a wooden floor" },
@@ -20,12 +21,31 @@ const IMAGES: Image[] = [
 
 export function Gallery() {
   const [images, setImages] = useState<Image[]>(IMAGES);
+  const [selectedImages, setSelectedImages] = useState<Set<string>>(new Set());
   const sensors = useDragSensors();
 
-  const handleDelete = (id: string) => {
-    if (window.confirm("Delete this image?")) {
-      setImages(images.filter((image) => image.id !== id));
+  const handleToggleSelection = (id: string) => {
+    const newSelectedImages = new Set(selectedImages);
+    if (newSelectedImages.has(id)) {
+      newSelectedImages.delete(id);
+    } else {
+      newSelectedImages.add(id);
     }
+    setSelectedImages(newSelectedImages);
+  };
+
+  const handleDelete = (id: string) => {
+    if (!window.confirm("Delete this image?")) return;
+    setImages(images.filter((image) => image.id !== id));
+    if (selectedImages.has(id)) {
+      handleToggleSelection(id);
+    }
+  };
+
+  const handleDeleteSelected = () => {
+    if (!window.confirm("Delete selected images?")) return;
+    setImages(images.filter((image) => !selectedImages.has(image.id)));
+    setSelectedImages(new Set());
   };
 
   const handleDragEnd = ({ active, over }: DragEndEvent) => {
@@ -37,14 +57,24 @@ export function Gallery() {
   };
 
   return (
-    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-      <SortableContext items={images}>
-        <ul role="list" className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5">
-          {images.map((image, index) => (
-            <ImageItem key={image.id} image={image} isFeatured={index === 0} onDelete={handleDelete} />
-          ))}
-        </ul>
-      </SortableContext>
-    </DndContext>
+    <>
+      {selectedImages.size > 0 && <SelectionBar count={selectedImages.size} onDelete={handleDeleteSelected} />}
+      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+        <SortableContext items={images}>
+          <ul role="list" className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5">
+            {images.map((image, index) => (
+              <ImageItem
+                key={image.id}
+                image={image}
+                isFeatured={index === 0}
+                isSelected={selectedImages.has(image.id)}
+                onDelete={handleDelete}
+                onToggleSelection={handleToggleSelection}
+              />
+            ))}
+          </ul>
+        </SortableContext>
+      </DndContext>
+    </>
   );
 }
