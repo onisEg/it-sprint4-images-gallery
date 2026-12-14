@@ -1,7 +1,9 @@
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import { Trash2 } from "lucide-react";
+import { Button } from "./ui/button";
 import { cn } from "../lib/utils";
 import type { Image } from "../types/image";
-import { Button } from "./ui/button";
 
 interface ImageItemProps {
   image: Image;
@@ -10,9 +12,23 @@ interface ImageItemProps {
 }
 
 export function ImageItem({ image, isFeatured = false, onDelete }: ImageItemProps) {
+  const { setNodeRef, attributes, listeners, transform, transition, isDragging } = useSortable({
+    id: image.id,
+  });
+
   return (
-    <li className={cn("relative overflow-hidden rounded-lg", isFeatured && "lg:col-span-2 lg:row-span-2")}>
-      <img src={image.src} alt={image.alt} className="size-full object-cover" />
+    <li
+      ref={setNodeRef}
+      style={{ transform: CSS.Transform.toString(transform), transition }}
+      className={cn(
+        "relative origin-top-left",
+        isFeatured && "lg:col-span-2 lg:row-span-2",
+        isDragging && "z-10 opacity-70",
+      )}
+    >
+      <div {...attributes} {...listeners} className="size-full cursor-grab">
+        <img src={image.src} alt={image.alt} className="size-full rounded-lg object-cover" />
+      </div>
       <Button
         size="icon"
         aria-label={`Delete ${image.alt}`}
