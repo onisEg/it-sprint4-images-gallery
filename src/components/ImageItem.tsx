@@ -1,3 +1,4 @@
+import { cn } from "../lib/utils";
 import type { Image } from "../types/image";
 
 interface ImageItemProps {
@@ -6,11 +7,9 @@ interface ImageItemProps {
 }
 
 export function ImageItem({ image, isFeatured = false }: ImageItemProps) {
-  const className = isFeatured ? "image-item image-item--featured" : "image-item";
-
   return (
-    <li className={className}>
-      <img src={image.src} alt={image.alt} />
+    <li className={cn("overflow-hidden rounded-lg", isFeatured && "lg:col-span-2 lg:row-span-2")}>
+      <img src={image.src} alt={image.alt} className="size-full object-cover" />
     </li>
   );
 }

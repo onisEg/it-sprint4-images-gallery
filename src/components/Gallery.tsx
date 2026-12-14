@@ -16,7 +16,7 @@ const IMAGES: Image[] = [
 export default function Gallery() {
   const [images] = useState<Image[]>(IMAGES);
   return (
-    <ul className="gallery">
+    <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5">
       {images.map((image, index) => (
         <ImageItem key={image.id} image={image} isFeatured={index === 0} />
       ))}
