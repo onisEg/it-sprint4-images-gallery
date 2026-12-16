@@ -14,8 +14,8 @@ export function ImageItem({ image, isFeatured = false, onDelete, isSelected, onT
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
       className={cn(
-        "relative origin-top-left",
-        isFeatured && "lg:col-span-2 lg:row-span-2",
+        "relative aspect-square origin-top-left rounded-lg",
+        isFeatured && "col-span-2 row-span-2",
         isDragging && "z-10 opacity-70",
         isSelected && "ring-2 ring-blue-500",
       )}
