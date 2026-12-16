@@ -15,7 +15,7 @@ describe("ImageItem", () => {
   it("is bigger when it is featured", () => {
     render(<ImageItem image={image} isFeatured onDelete={vi.fn()} onToggleSelection={vi.fn()} />);
 
-    expect(screen.getByRole("listitem")).toHaveClass("lg:col-span-2");
+    expect(screen.getByRole("listitem")).toHaveClass("col-span-2");
   });
 
   it("shows the checkbox checked when it is selected", () => {

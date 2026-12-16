@@ -180,7 +180,7 @@ export function ImageItem({ image, isFeatured = false, onDelete, isSelected, onT
       style={{ transform: CSS.Transform.toString(transform), transition }}
       className={cn(
         "relative origin-top-left",
-        isFeatured &amp;&amp; "lg:col-span-2 lg:row-span-2",
+        isFeatured &amp;&amp; "col-span-2 lg:row-span-2",
         isDragging &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >"z-10 opacity-70",</span>
         isSelected &amp;&amp; "ring-2 ring-blue-500",
       )}

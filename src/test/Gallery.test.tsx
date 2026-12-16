@@ -17,8 +17,8 @@ describe("Gallery", () => {
     const items = screen.getAllByRole("listitem");
 
     expect(items).toHaveLength(8);
-    expect(items[0]).toHaveClass("lg:col-span-2");
-    expect(items[1]).not.toHaveClass("lg:col-span-2");
+    expect(items[0]).toHaveClass("col-span-2");
+    expect(items[1]).not.toHaveClass("col-span-2");
   });
 
   it("deletes an image when the user confirms", async () => {
@@ -28,7 +28,7 @@ describe("Gallery", () => {
     await userEvent.click(screen.getByRole("button", { name: `Delete ${PUPPY}` }));
 
     expect(screen.queryByAltText(PUPPY)).not.toBeInTheDocument();
-    expect(screen.getAllByRole("listitem")[0]).toHaveClass("lg:col-span-2");
+    expect(screen.getAllByRole("listitem")[0]).toHaveClass("col-span-2");
   });
 
   it("keeps the image when the user cancels", async () => {
