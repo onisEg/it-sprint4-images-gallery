@@ -11,6 +11,8 @@ Proyecto del Sprint 4 de IT Academy.
 - Reordenar imágenes con drag & drop (ratón, pantalla táctil y teclado)
 - Eliminar una imagen, con confirmación
 - Seleccionar varias imágenes y eliminarlas a la vez
+- La primera imagen es la destacada y ocupa el doble de tamaño en todas las pantallas
+- Reordenar imágenes con drag & drop desde su botón de arrastre (ratón, pantalla táctil y teclado)
 
 ## Tecnologías
 
@@ -56,13 +58,11 @@ src/
 
 ## Uso con teclado
 
-1. Pulsa `Tab` hasta llegar a una imagen.
+1. Pulsa `Tab` hasta llegar al botón de arrastre de una imagen.
 2. Pulsa `Espacio` para cogerla.
 3. Muévela con las flechas.
 4. Pulsa `Espacio` para soltarla o `Esc` para cancelar.
 
 ## Tests
 
-Los tests cubren los componentes, la integración de la galería y el cálculo del nuevo orden. La cobertura supera el 80 %.
-
-El movimiento de arrastre se ha probado manualmente en el navegador.
+Los tests también comprueban el reordenamiento completo de la galería con el teclado.

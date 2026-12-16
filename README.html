@@ -9,6 +9,8 @@
 <li>Reordenar imágenes con drag &amp; drop (ratón, pantalla táctil y teclado)</li>
 <li>Eliminar una imagen, con confirmación</li>
 <li>Seleccionar varias imágenes y eliminarlas a la vez</li>
+<li>La primera imagen es la destacada y ocupa el doble de tamaño en todas las pantallas</li>
+<li>Reordenar imágenes con drag &amp; drop desde su botón de arrastre (ratón, pantalla táctil y teclado)</li>
 </ul>
 <h2 id="tecnologías">Tecnologías</h2>
 <ul>
@@ -67,11 +69,10 @@ npm run dev
 </code></pre>
 <h2 id="uso-con-teclado">Uso con teclado</h2>
 <ol>
-<li>Pulsa <code>Tab</code> hasta llegar a una imagen.</li>
+<li>Pulsa <code>Tab</code> hasta llegar al botón de arrastre de una imagen.</li>
 <li>Pulsa <code>Espacio</code> para cogerla.</li>
 <li>Muévela con las flechas.</li>
 <li>Pulsa <code>Espacio</code> para soltarla o <code>Esc</code> para cancelar.</li>
 </ol>
 <h2 id="tests">Tests</h2>
-<p>Los tests cubren los componentes, la integración de la galería y el cálculo del nuevo orden. La cobertura supera el 80 %.</p>
-<p>El movimiento de arrastre se ha probado manualmente en el navegador.</p>
+<p>Los tests también comprueban el reordenamiento completo de la galería con el teclado.</p>
