@@ -73,4 +73,24 @@ describe("Gallery", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(6);
     expect(screen.queryByText("Selected: 2")).not.toBeInTheDocument();
   });
+    it("moves an image to the first position with the keyboard", async () => {
+      // jsdom does not draw the page, so we give every image a fake place in one row
+      vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+        const items = [...document.querySelectorAll("li")];
+        const index = items.indexOf(this.closest("li")!);
+
+        return DOMRect.fromRect({ x: index * 100, y: 0, width: 100, height: 100 });
+      });
+      render(<Gallery />);
+
+      screen.getByRole("button", { name: `Drag ${FOREST}` }).focus();
+      await userEvent.keyboard("[Space]");
+      await userEvent.keyboard("[ArrowLeft]");
+      await userEvent.keyboard("[Space]");
+
+      const items = screen.getAllByRole("listitem");
+      expect(items[0]).toContainElement(screen.getByAltText(FOREST));
+      expect(items[0]).toHaveClass("col-span-2");
+      expect(items[1]).toContainElement(screen.getByAltText(PUPPY));
+    });
 });
