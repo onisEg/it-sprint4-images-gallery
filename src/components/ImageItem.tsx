@@ -1,15 +1,14 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { Trash2 } from "lucide-react";
+import { GripVertical, Trash2 } from "lucide-react";
 import { Button } from "./ui/button";
 import { cn } from "../lib/utils";
 import type { ImageItemProps } from "../types/interfaces";
 
 export function ImageItem({ image, isFeatured = false, onDelete, isSelected, onToggleSelection }: ImageItemProps) {
-  const { setNodeRef, attributes, listeners, transform, transition, isDragging } = useSortable({
+  const { setNodeRef, setActivatorNodeRef, attributes, listeners, transform, transition, isDragging } = useSortable({
     id: image.id,
   });
-
   return (
     <li
       ref={setNodeRef}
@@ -21,9 +20,8 @@ export function ImageItem({ image, isFeatured = false, onDelete, isSelected, onT
         isSelected && "ring-2 ring-blue-500",
       )}
     >
-      <div {...attributes} {...listeners} onClick={() => onToggleSelection(image.id)} className="size-full cursor-grab">
-        <img src={image.src} alt={image.alt} className="size-full rounded-lg object-cover" />
-      </div>
+      <img src={image.src} alt={image.alt} className="size-full rounded-lg object-cover" />
+
       <input
         type="checkbox"
         checked={isSelected}
@@ -38,6 +36,16 @@ export function ImageItem({ image, isFeatured = false, onDelete, isSelected, onT
         onClick={() => onDelete(image.id)}
       >
         <Trash2 />
+      </Button>
+      <Button
+        ref={setActivatorNodeRef}
+        {...attributes}
+        {...listeners}
+        size="icon"
+        aria-label={`Drag ${image.alt}`}
+        className="absolute right-2 bottom-2 cursor-grab touch-none bg-white/90 text-black hover:bg-white"
+      >
+        <GripVertical />
       </Button>
     </li>
   );

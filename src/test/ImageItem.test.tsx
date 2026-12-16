@@ -35,12 +35,22 @@ describe("ImageItem", () => {
     expect(onToggleSelection).not.toHaveBeenCalled();
   });
 
-  it("calls onToggleSelection when the image is clicked", async () => {
-    const onToggleSelection = vi.fn();
-    render(<ImageItem image={image} onDelete={vi.fn()} onToggleSelection={onToggleSelection} />);
+   it("calls onToggleSelection when the checkbox is clicked", async () => {
+     const onToggleSelection = vi.fn();
+     render(<ImageItem image={image} onDelete={vi.fn()} onToggleSelection={onToggleSelection} />);
 
-    await userEvent.click(screen.getByAltText("Dog"));
+     await userEvent.click(screen.getByRole("checkbox", { name: "Select Dog" }));
 
-    expect(onToggleSelection).toHaveBeenCalledWith("1");
-  });
+     expect(onToggleSelection).toHaveBeenCalledWith("1");
+   });
+
+   it("does not select the image when the image or the drag button is clicked", async () => {
+     const onToggleSelection = vi.fn();
+     render(<ImageItem image={image} onDelete={vi.fn()} onToggleSelection={onToggleSelection} />);
+
+     await userEvent.click(screen.getByAltText("Dog"));
+     await userEvent.click(screen.getByRole("button", { name: "Drag Dog" }));
+
+     expect(onToggleSelection).not.toHaveBeenCalled();
+   });
 });
